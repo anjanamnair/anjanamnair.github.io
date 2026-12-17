@@ -1,38 +1,59 @@
 'use strict';
 
 const cases = {
-  reporting: {
-    category: 'Bosch · Data Analytics Internship',
-    title: 'A shared view of global performance',
-    sections: [
-      ['The question', 'How can regional performance be compared consistently when reports use different KPI definitions?'],
-      ['My contribution', ['Consolidated six regional Power BI reports into one global solution.', 'Standardised DAX measures and clarified reporting requirements with internal stakeholders.', 'Calculated KPIs for 2023–2025 and checked them against the existing regional reports.', 'Developed customer service dashboards covering service levels, availability, agent productivity and contact volumes.']],
-      ['The result', 'The number of separate regional reports fell from six to one, an approximately 83% reduction in report count. The consolidated solution supported year-over-year and cross-regional comparisons. This figure describes report consolidation, not a measured reduction in time or cost.'],
-      ['Tools & approach', 'Power BI, DAX, stakeholder requirements, KPI definition and validation against existing reports.']
-    ],
-    note: 'Professional experience summary. Internal dashboards, company datasets and source code are not published here.'
+  "reporting": {
+    "category": "Bosch · Data Analytics Internship",
+    "title": "Bringing regional reporting into one global view",
+    "sections": [
+      [
+        "The project",
+        "During my internship at Bosch, I helped bring six regional Power BI reports into one global report. The regional reports used different KPI definitions, which made it difficult to compare performance across regions."
+      ],
+      [
+        "What I worked on",
+        "I standardised DAX measures, discussed reporting requirements with internal stakeholders and checked the KPIs against the existing reports. I also worked on customer service dashboards covering service levels, availability, agent productivity and contact volumes."
+      ],
+      [
+        "The finished report",
+        "The six regional reports were brought together in one global view, with consistent measures for regional and year-over-year comparisons. My work included calculating and validating KPIs for 2023–2025."
+      ]
+    ]
   },
-  process: {
-    category: 'Infosys · Senior Systems Engineer',
-    title: 'Understanding enterprise processes',
-    sections: [
-      ['The question', 'How can SAP-connected data help teams understand process performance and investigate inefficiencies?'],
-      ['My contribution', ['Supported a Celonis implementation across 26 SAP systems.', 'Worked on data extraction, transformation, modelling and KPI dashboards for order-to-cash, purchase-to-pay and inventory management.', 'Designed and tested SQL queries to validate data and detect inefficiencies.', 'Gathered business requirements, identified process gaps and proposed further use cases.']],
-      ['What this demonstrates', 'Experience connecting business process questions with enterprise data, validation and process mining. The scope was a team implementation; the 26-system figure describes that implementation, rather than systems I independently delivered.'],
-      ['Tools & approach', 'Celonis, SQL, SAP-connected data, requirements analysis and process KPIs.']
-    ],
-    note: 'Professional experience summary. Client data and implementation materials are not included. No unsupported efficiency or savings figures are claimed.'
+  "process": {
+    "category": "Infosys · Senior Systems Engineer",
+    "title": "Working with SAP data in Celonis",
+    "sections": [
+      [
+        "The project",
+        "At Infosys, I was part of a team supporting a Celonis implementation across 26 SAP systems. The work covered order-to-cash, purchase-to-pay and inventory management processes."
+      ],
+      [
+        "My work",
+        "I worked on data extraction, transformation and modelling, and helped build process dashboards. I wrote and tested SQL queries to check the data and investigate process inefficiencies."
+      ],
+      [
+        "Working with the business",
+        "I gathered requirements, discussed gaps in the processes and proposed further use cases. This helped connect the technical work in Celonis with the questions teams wanted to answer about their day-to-day operations."
+      ]
+    ]
   },
-  research: {
-    category: 'Bauhaus-Universität Weimar · Master’s Thesis',
-    title: 'Argument mining in online persuasive discussions',
-    sections: [
-      ['The research question', 'How can language models and a supervised transformer pipeline identify claims and supporting reasons in online persuasive discussions?'],
-      ['My work', ['Worked with a corpus of 345 Reddit posts.', 'Compared five language models with a supervised transformer pipeline in Python.', 'Evaluated extraction of claims and supporting reasons rather than relying only on fluent model output.']],
-      ['Why it matters', 'The project connects natural language processing with systematic evaluation: defining the extraction task, comparing approaches and examining whether model output captures the intended argumentative structure.'],
-      ['Tools & approach', 'Python, natural language processing, language models, transformer-based extraction and evaluation.']
-    ],
-    note: 'Research summary. The public Thesis repository was empty when reviewed on 17 December 2026, so this portfolio does not present it as a working code release or link to a code demo.'
+  "research": {
+    "category": "Bauhaus-Universität Weimar · Master’s Thesis",
+    "title": "Finding claims and reasons in online discussions",
+    "sections": [
+      [
+        "My thesis",
+        "For my master’s thesis, I studied how language models can identify claims and the reasons that support them in online discussions. I worked with a corpus of 345 Reddit posts."
+      ],
+      [
+        "The experiments",
+        "I compared five language models with a supervised transformer pipeline in Python. Each approach was evaluated on its ability to extract claims and supporting reasons from the text."
+      ],
+      [
+        "Evaluation",
+        "I checked the extracted arguments against the reference annotations to see what each approach captured and where it made mistakes. The focus was on finding the right claims and reasons, and understanding the differences between the approaches."
+      ]
+    ]
   }
 };
 
@@ -69,10 +90,6 @@ document.querySelectorAll('[data-case]').forEach(button => {
     document.querySelector('#case-title').textContent = entry.title;
     const container = document.querySelector('#case-content');
     container.replaceChildren(...entry.sections.map(([title, text]) => addSection(title, text)));
-    const note = document.createElement('p');
-    note.className = 'case-footnote';
-    note.textContent = entry.note;
-    container.append(note);
     dialog.showModal();
     dialog.scrollTop = 0;
     document.body.classList.add('modal-open');
