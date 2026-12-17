@@ -6,3 +6,10 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 @media print{.header,.hero-actions,.case-button,.contact-actions,.footer,dialog,.focus-panel,.card-visual{display:none}.wrap{width:100%}.section,.hero,.contact-section{padding-block:1.3rem}.hero,.about-grid,.experience-section{display:block}.work-grid{grid-template-columns:1fr}.evidence{break-inside:avoid}.work-card,.timeline article{break-inside:avoid}.about-section,.projects-section{background:#fff}h1{font-size:2.5rem!important}.toolkit{margin-top:1rem}.hero-copy{max-width:none}}
 .secondary{border:1px solid var(--blue);color:var(--blue)}.secondary:hover{background:var(--light)}
+.menu-toggle{display:none}
+@media(max-width:760px){.menu-toggle{display:inline-flex;align-items:center;background:none;border:1px solid var(--line);border-radius:5px;padding:.45rem .8rem;color:var(--ink);font-size:.875rem;font-weight:600}
+.header .wrap{position:relative}
+.header nav{display:none;position:absolute;top:100%;left:-1.25rem;right:-1.25rem;flex-direction:column;align-items:stretch;gap:0;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 12px 24px #17243c14;padding:.5rem 1.25rem 1rem}
+.header nav.open{display:flex}
+.header nav a,.header nav a[href='#experience'],.header nav a[href='#about']{display:block;font-size:1rem;padding:.8rem 0;border-bottom:1px solid var(--line)}
+.header nav .nav-contact{border:0;padding:.8rem 0}}

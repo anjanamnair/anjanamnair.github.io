@@ -81,19 +81,22 @@ function addSection(heading, content) {
   return section;
 }
 
+function openCase(key, trigger) {
+  const entry = cases[key];
+  if (!entry || !dialog) return;
+  lastTrigger = trigger || document.querySelector(`[data-case="${key}"]`);
+  document.querySelector('#case-category').textContent = entry.category;
+  document.querySelector('#case-title').textContent = entry.title;
+  const container = document.querySelector('#case-content');
+  container.replaceChildren(...entry.sections.map(([title, text]) => addSection(title, text)));
+  if (!dialog.open) dialog.showModal();
+  dialog.scrollTop = 0;
+  document.body.classList.add('modal-open');
+  if (location.hash !== `#case-${key}`) history.replaceState(null, '', `#case-${key}`);
+}
+
 document.querySelectorAll('[data-case]').forEach(button => {
-  button.addEventListener('click', () => {
-    const entry = cases[button.dataset.case];
-    if (!entry || !dialog) return;
-    lastTrigger = button;
-    document.querySelector('#case-category').textContent = entry.category;
-    document.querySelector('#case-title').textContent = entry.title;
-    const container = document.querySelector('#case-content');
-    container.replaceChildren(...entry.sections.map(([title, text]) => addSection(title, text)));
-    dialog.showModal();
-    dialog.scrollTop = 0;
-    document.body.classList.add('modal-open');
-  });
+  button.addEventListener('click', () => openCase(button.dataset.case, button));
 });
 
 document.querySelector('.close-dialog')?.addEventListener('click', () => dialog.close());
@@ -104,6 +107,29 @@ dialog?.addEventListener('click', event => {
 });
 dialog?.addEventListener('close', () => {
   document.body.classList.remove('modal-open');
+  if (location.hash.startsWith('#case-')) history.replaceState(null, '', '#work');
   lastTrigger?.focus();
 });
+
+function openCaseFromHash() {
+  const match = location.hash.match(/^#case-(\w+)$/);
+  if (match && cases[match[1]]) {
+    document.querySelector('#work')?.scrollIntoView();
+    openCase(match[1]);
+  }
+}
+window.addEventListener('hashchange', openCaseFromHash);
+openCaseFromHash();
+
+const menuToggle = document.querySelector('.menu-toggle');
+const siteNav = document.querySelector('#site-nav');
+function setMenu(open) {
+  siteNav?.classList.toggle('open', open);
+  menuToggle?.setAttribute('aria-expanded', String(open));
+  if (menuToggle) menuToggle.textContent = open ? 'Close' : 'Menu';
+}
+menuToggle?.addEventListener('click', () => setMenu(!siteNav.classList.contains('open')));
+siteNav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+document.addEventListener('keydown', event => { if (event.key === 'Escape') setMenu(false); });
+
 document.querySelector('#year').textContent = String(new Date().getFullYear());
